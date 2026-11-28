@@ -233,7 +233,7 @@ Therefore acceptance implies
 M_p\le\frac87\left(J+\frac12\right)<2(J+1)=\bar J.
 ```
 
-For a concrete finite-precision guard, evaluate each grid value with absolute error at most $`1/16`$ and accept only when every computed magnitude is at most $`J+3/8`$. Acceptance then guarantees true grid magnitudes at most $`J+7/16<J+1/2`$, so the preceding bound still applies. On the good event, every iterate has norm at most $`J+\delta_0`$, with $`\delta_0<1/4`$. Its computed magnitudes are therefore below $`J+5/16<J+3/8`$, and the guard never aborts.
+For a concrete finite-precision guard, evaluate each grid value with absolute error at most $`1/16`$ and accept only when every computed magnitude is at most $`J+3/8`$. Acceptance then guarantees true grid magnitudes at most $`J+7/16\lt J+1/2`$, so the preceding bound still applies. On the good event, every iterate has norm at most $`J+\delta_0`$, with $`\delta_0<1/4`$. Its computed magnitudes are therefore below $`J+5/16\lt J+3/8`$, and the guard never aborts.
 
 The guard preserves the polynomial class. Pointwise clipping would generally destroy that class and should not replace this check. A bad but accepted estimate can affect accuracy, but cannot create unbounded controls or an unbounded execution cost.
 
