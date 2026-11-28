@@ -1,0 +1,18 @@
+{
+  "README.md": [
+    "Run coherent-replay pulse calibration"
+  ],
+  "science/model.md": [
+    "3. Operational access"
+  ],
+  "science/local_response.md": [
+    "5. Product-state transfer estimator"
+  ],
+  "science/reconstruction.md": [
+    "3. One refinement step"
+  ],
+  "science/resources.md": [
+    "Compiling the known inverse",
+    "Implementation accuracy and noise"
+  ]
+}
