@@ -24,6 +24,14 @@ including a paid coarse initializer. Here $`n`$ is the number of system qubits, 
 | Readout and classical data | At least linear in system size; the logarithmic shot count does not remove these costs |
 | Access | Repeatable forward prefixes, coherent clock restart and switchable trusted controls |
 
+## Run coherent-replay pulse calibration
+
+1. **Set the calibration target and initialize.** Supply the known finite-range Pauli pattern, polynomial degree, pulse horizon, coefficient-error target, and failure budget. Obtain the first classical model with the [paid initializer](science/resources.md#paid-initialization). Choose the [fixed prefix times](science/reconstruction.md#2-fixed-times-and-explicit-accuracy-scales).
+2. **Replay on one prepared register.** At each required time, draw random single-qubit Pauli eigenstates and prepare their product once per shot. Apply the [compiled inverse of the current model](science/resources.md#compiling-the-known-inverse) with the unknown drive isolated. Restart the drive clock while preserving the same quantum register, then apply the repeatable forward prefix. Repeat that pair coherently for the stage’s specified count. Measure every qubit once in independently drawn Pauli bases and record the bases, input signs, and outcomes.
+3. **Return the calibrated waveform model.** Average the [signed transfer weights](science/local_response.md#5-product-state-transfer-estimator), then divide by twice the replay count to estimate the local response. Take the prescribed finite differences, add the current-model commutator correction, and interpolate the residual on the fixed nodes. Add the residual polynomials to the model under the [bounded refinement and confidence rules](science/reconstruction.md#6-iteration-and-adaptive-confidence). Return the local coefficient waveforms with the stated uniform accuracy and confidence.
+
+The [implementation account](science/resources.md#implementation-accuracy-and-noise) specifies the per-pair error budgets. Charge initial model learning, clock restarts, inverse compilation and gates, extra workspace, preparation, readout, and classical processing, as well as the forward-prefix evolution.
+
 ## Read the science
 
 Start with [the model and exact theorem](science/model.md). The proof then follows [the local response and echo bound](science/local_response.md), [waveform reconstruction](science/reconstruction.md), and [the full resource account](science/resources.md).
